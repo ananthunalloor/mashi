@@ -1,0 +1,229 @@
+/*
+ * Design tokens from the "Mashi v3 - Studio Dark & Light" design system.
+ * The theme follows the system. Set data-theme="light" or "dark" on <html>
+ * to force one theme.
+ */
+:root {
+  color-scheme: light;
+  --mashi-primary: #9b2f00;
+  --mashi-on-primary: #ffffff;
+  --mashi-primary-container: #c2410c;
+  --mashi-on-primary-container: #ffece7;
+  --mashi-secondary: #006c4a;
+  --mashi-on-secondary: #ffffff;
+  --mashi-secondary-container: #82f5c1;
+  --mashi-on-secondary-container: #005137;
+  --mashi-tertiary: #0051af;
+  --mashi-on-tertiary: #ffffff;
+  --mashi-tertiary-container: #0069de;
+  --mashi-on-tertiary-container: #ecf0ff;
+  --mashi-error: #ba1a1a;
+  --mashi-on-error: #ffffff;
+  --mashi-error-container: #ffdad6;
+  --mashi-on-error-container: #93000a;
+  --mashi-background: #f8faf6;
+  --mashi-on-background: #191c1a;
+  --mashi-surface: #f8faf6;
+  --mashi-surface-dim: #d9dad7;
+  --mashi-surface-bright: #f8faf6;
+  --mashi-surface-container-lowest: #ffffff;
+  --mashi-surface-container-low: #f3f4f0;
+  --mashi-surface-container: #edeeeb;
+  --mashi-surface-container-high: #e7e9e5;
+  --mashi-surface-container-highest: #e1e3df;
+  --mashi-on-surface: #191c1a;
+  --mashi-surface-variant: #ffdbd0;
+  --mashi-on-surface-variant: #59413a;
+  --mashi-outline: #8d7168;
+  --mashi-outline-variant: #d5d7d3;
+  --mashi-inverse-surface: #2e312f;
+  --mashi-inverse-on-surface: #f0f1ed;
+  --mashi-inverse-primary: #ffb59d;
+  --mashi-card: var(--mashi-surface-container-lowest);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --mashi-primary: #ffb59d;
+    --mashi-on-primary: #5d1800;
+    --mashi-primary-container: #c2410c;
+    --mashi-on-primary-container: #ffece7;
+    --mashi-secondary: #68dba9;
+    --mashi-on-secondary: #003825;
+    --mashi-secondary-container: #25a475;
+    --mashi-on-secondary-container: #002114;
+    --mashi-tertiary: #adc6ff;
+    --mashi-on-tertiary: #002e69;
+    --mashi-tertiary-container: #0069de;
+    --mashi-on-tertiary-container: #ecf0ff;
+    --mashi-error: #ffb4ab;
+    --mashi-on-error: #690005;
+    --mashi-error-container: #93000a;
+    --mashi-on-error-container: #ffdad6;
+    --mashi-background: #111412;
+    --mashi-on-background: #e1e3df;
+    --mashi-surface: #111412;
+    --mashi-surface-dim: #111412;
+    --mashi-surface-bright: #373a37;
+    --mashi-surface-container-lowest: #0c0f0d;
+    --mashi-surface-container-low: #191c1a;
+    --mashi-surface-container: #1d201e;
+    --mashi-surface-container-high: #282b28;
+    --mashi-surface-container-highest: #323533;
+    --mashi-on-surface: #e1e3df;
+    --mashi-surface-variant: #59413a;
+    --mashi-on-surface-variant: #c5c7c3;
+    --mashi-outline: #8f918e;
+    --mashi-outline-variant: #2e312f;
+    --mashi-inverse-surface: #e1e3df;
+    --mashi-inverse-on-surface: #2e312f;
+    --mashi-inverse-primary: #ac3400;
+    --mashi-card: var(--mashi-surface-container-low);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mashi-primary: #ffb59d;
+  --mashi-on-primary: #5d1800;
+  --mashi-primary-container: #c2410c;
+  --mashi-on-primary-container: #ffece7;
+  --mashi-secondary: #68dba9;
+  --mashi-on-secondary: #003825;
+  --mashi-secondary-container: #25a475;
+  --mashi-on-secondary-container: #002114;
+  --mashi-tertiary: #adc6ff;
+  --mashi-on-tertiary: #002e69;
+  --mashi-tertiary-container: #0069de;
+  --mashi-on-tertiary-container: #ecf0ff;
+  --mashi-error: #ffb4ab;
+  --mashi-on-error: #690005;
+  --mashi-error-container: #93000a;
+  --mashi-on-error-container: #ffdad6;
+  --mashi-background: #111412;
+  --mashi-on-background: #e1e3df;
+  --mashi-surface: #111412;
+  --mashi-surface-dim: #111412;
+  --mashi-surface-bright: #373a37;
+  --mashi-surface-container-lowest: #0c0f0d;
+  --mashi-surface-container-low: #191c1a;
+  --mashi-surface-container: #1d201e;
+  --mashi-surface-container-high: #282b28;
+  --mashi-surface-container-highest: #323533;
+  --mashi-on-surface: #e1e3df;
+  --mashi-surface-variant: #59413a;
+  --mashi-on-surface-variant: #c5c7c3;
+  --mashi-outline: #8f918e;
+  --mashi-outline-variant: #2e312f;
+  --mashi-inverse-surface: #e1e3df;
+  --mashi-inverse-on-surface: #2e312f;
+  --mashi-inverse-primary: #ac3400;
+  --mashi-card: var(--mashi-surface-container-low);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-primary: var(--mashi-primary);
+  --color-on-primary: var(--mashi-on-primary);
+  --color-primary-container: var(--mashi-primary-container);
+  --color-on-primary-container: var(--mashi-on-primary-container);
+  --color-secondary: var(--mashi-secondary);
+  --color-on-secondary: var(--mashi-on-secondary);
+  --color-secondary-container: var(--mashi-secondary-container);
+  --color-on-secondary-container: var(--mashi-on-secondary-container);
+  --color-tertiary: var(--mashi-tertiary);
+  --color-on-tertiary: var(--mashi-on-tertiary);
+  --color-tertiary-container: var(--mashi-tertiary-container);
+  --color-on-tertiary-container: var(--mashi-on-tertiary-container);
+  --color-error: var(--mashi-error);
+  --color-on-error: var(--mashi-on-error);
+  --color-error-container: var(--mashi-error-container);
+  --color-on-error-container: var(--mashi-on-error-container);
+  --color-background: var(--mashi-background);
+  --color-on-background: var(--mashi-on-background);
+  --color-surface: var(--mashi-surface);
+  --color-surface-dim: var(--mashi-surface-dim);
+  --color-surface-bright: var(--mashi-surface-bright);
+  --color-surface-container-lowest: var(--mashi-surface-container-lowest);
+  --color-surface-container-low: var(--mashi-surface-container-low);
+  --color-surface-container: var(--mashi-surface-container);
+  --color-surface-container-high: var(--mashi-surface-container-high);
+  --color-surface-container-highest: var(--mashi-surface-container-highest);
+  --color-on-surface: var(--mashi-on-surface);
+  --color-surface-variant: var(--mashi-surface-variant);
+  --color-on-surface-variant: var(--mashi-on-surface-variant);
+  --color-outline: var(--mashi-outline);
+  --color-outline-variant: var(--mashi-outline-variant);
+  --color-inverse-surface: var(--mashi-inverse-surface);
+  --color-inverse-on-surface: var(--mashi-inverse-on-surface);
+  --color-inverse-primary: var(--mashi-inverse-primary);
+  --color-card: var(--mashi-card);
+
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Wix Madefor Display Variable", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+
+  --text-display-lg: 2.25rem;
+  --text-display-lg--line-height: 2.625rem;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.125rem;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-display-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg: 1.5rem;
+  --text-headline-lg--line-height: 1.875rem;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-md: 1.25rem;
+  --text-headline-md--line-height: 1.625rem;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--font-weight: 600;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.4375rem;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.0625rem;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.125rem;
+  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--font-weight: 600;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--font-weight: 500;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-mono-md: 0.75rem;
+  --text-mono-md--line-height: 1rem;
+  --text-mono-md--font-weight: 500;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 0.875rem;
+  --text-mono-sm--font-weight: 500;
+  --text-mono-sm--letter-spacing: 0px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
