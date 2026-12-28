@@ -17,7 +17,6 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 
 | ID  | Change                                                                    | Status |
 | --- | ------------------------------------------------------------------------- | ------ |
-| F-1 | README: add the Linux install commands for the Tauri system packages. A build failed because `gobject-2.0` was not found. | Open |
 | F-2 | Add the v3 design system and the HTML screen designs to `docs/`.          | Open   |
 | F-3 | Replace the default Tauri app icon (part of T-25).                        | Open   |
 
@@ -27,7 +26,7 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-2  | Android target: `tauri android init`, app ID `app.mashi.notes`, debug APK on a device | Open |
+| T-2  | Android target: project files are added. To do: build the debug APK and run it on a device | In progress |
 | T-3  | Test build: link `whisper-rs` and `llama-cpp-2` in one Android binary (see Risks)   | Open   |
 | T-4  | SQLite database and migrations (`notes`, `note_revisions`)                          | Open   |
 | T-5  | Basic UI components, icons and theme setting                                        | Open   |
@@ -58,6 +57,8 @@ Do the tasks in this order.
 | ---------- | --- | ------ |
 | 2026-12-28 | T-1 | Project setup: Tauri v2, React, TypeScript, Tailwind CSS v4, design tokens, offline fonts, app shell. |
 | 2026-12-28 | -   | Added this backlog file. |
+| 2026-12-28 | F-1 | README: added the Linux system packages. |
+| 2026-12-28 | T-2 | Added the Android project and the Android steps in the README (APK not yet built). |
 
 ## Decisions
 
