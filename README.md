@@ -30,6 +30,9 @@ The Android project is not in the repository yet.
 | `src/components/`         | Shared UI components              |
 | `src/styles/tokens.css`   | Colors, fonts, type and radius    |
 | `src-tauri/`              | Rust core and Tauri configuration |
+| `docs/`                   | Specifications and product backlog |
+
+See [BACKLOG.md](BACKLOG.md) for the changes needed and made.
 
 ## Rules
 

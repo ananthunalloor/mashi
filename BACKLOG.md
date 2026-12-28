@@ -1,0 +1,71 @@
+# Mashi change backlog
+
+This file records the changes that are necessary and the changes that are made.
+For feature ideas and their priority, see [the product backlog](docs/mashi_product_backlog.md).
+
+## How to use this file
+
+- Each patch must update this file.
+- Status: `Open`, `In progress`, `Blocked`.
+- When a change is complete, move its row to **Changes made**. Add the date.
+- Add new problems and requests to **Fixes and requests**.
+- Do not use an ID number again.
+
+## Changes needed
+
+### Fixes and requests
+
+| ID  | Change                                                                    | Status |
+| --- | ------------------------------------------------------------------------- | ------ |
+| F-1 | README: add the Linux install commands for the Tauri system packages. A build failed because `gobject-2.0` was not found. | Open |
+| F-2 | Add the v3 design system and the HTML screen designs to `docs/`.          | Open   |
+| F-3 | Replace the default Tauri app icon (part of T-25).                        | Open   |
+
+### Tasks
+
+Do the tasks in this order.
+
+| ID   | Task                                                                                | Status |
+| ---- | ----------------------------------------------------------------------------------- | ------ |
+| T-2  | Android target: `tauri android init`, app ID `app.mashi.notes`, debug APK on a device | Open |
+| T-3  | Test build: link `whisper-rs` and `llama-cpp-2` in one Android binary (see Risks)   | Open   |
+| T-4  | SQLite database and migrations (`notes`, `note_revisions`)                          | Open   |
+| T-5  | Basic UI components, icons and theme setting                                        | Open   |
+| T-6  | Home screen: note list, new note, delete                                            | Open   |
+| T-7  | Home screen: search                                                                 | Open   |
+| T-8  | Editor: TipTap with Markdown, title, automatic save                                 | Open   |
+| T-9  | Editor toolbar: bold, bullet list, checklist                                        | Open   |
+| T-10 | Share as plain text                                                                 | Open   |
+| T-11 | Export and share as `.md` or `.txt` file (Android `FileProvider`)                   | Open   |
+| T-12 | Read aloud: TTS, remove Markdown symbols, playback bar                              | Open   |
+| T-13 | Model manager: download, resume, SHA-256 check, progress                            | Open   |
+| T-14 | First-launch screen with "Skip for now"                                             | Open   |
+| T-15 | Grammar fix engine: load, unload, text chunks                                       | Open   |
+| T-16 | "Fix Grammar" button and "Undo AI Fix"                                              | Open   |
+| T-17 | Revision history: Copy Raw, Copy Fixed, Restore                                     | Open   |
+| T-18 | Audio capture (16 kHz mono) and microphone permission                               | Open   |
+| T-19 | Capture Raw mode with Whisper                                                       | Open   |
+| T-20 | Voice activity detection and Live Fix mode                                          | Open   |
+| T-21 | Deep link `mashi://record`                                                          | Open   |
+| T-22 | Home screen widget                                                                  | Open   |
+| T-23 | Settings screen                                                                     | Open   |
+| T-24 | Reliability: audio recovery, custom words, RAM checks, error states                 | Open   |
+| T-25 | App icon, release build and signing                                                 | Open   |
+
+## Changes made
+
+| Date       | ID  | Change |
+| ---------- | --- | ------ |
+| 2026-12-28 | T-1 | Project setup: Tauri v2, React, TypeScript, Tailwind CSS v4, design tokens, offline fonts, app shell. |
+| 2026-12-28 | -   | Added this backlog file. |
+
+## Decisions
+
+| Date       | Decision |
+| ---------- | -------- |
+| 2026-12-28 | The UI framework is React. |
+| 2026-12-28 | Colors and fonts come from the v3 design system (burnt orange and emerald). |
+
+## Risks
+
+- `whisper-rs` and `llama-cpp-2` each include a copy of `ggml`. A build with the two can fail with duplicate symbols. T-3 tests this.
