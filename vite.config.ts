@@ -1,7 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-// @ts-expect-error type error without @types/node package
 import process from "node:process";
 
 // Set by the Tauri CLI when the app runs on a phone on the local network.

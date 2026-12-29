@@ -29,7 +29,6 @@ Do the tasks in this order.
 | ---- | ----------------------------------------------------------------------------------- | ------ |
 | T-2  | Android target: project files are added. To do: build the debug APK and run it on a device | In progress |
 | T-3  | Test build of `whisper-rs` and `llama-cpp-2`: passed on Linux. To do: build and run on Android | In progress |
-| T-4  | SQLite database and migrations (`notes`, `note_revisions`)                          | Open   |
 | T-5  | Basic UI components, icons and theme setting                                        | Open   |
 | T-6  | Home screen: note list, new note, delete                                            | Open   |
 | T-7  | Home screen: search                                                                 | Open   |
@@ -61,6 +60,7 @@ Do the tasks in this order.
 | 2026-12-28 | F-1 | README: added the Linux system packages. |
 | 2026-12-28 | T-2 | Added the Android project and the Android steps in the README (APK not yet built). |
 | 2026-12-28 | T-3 | Added both AI engines and a temporary status view. Linux test passed. |
+| 2026-12-28 | T-4 | SQLite database `mashi.db`, first migration, note and revision functions with tests. |
 
 ## Decisions
 

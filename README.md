@@ -7,7 +7,7 @@ Stack: Tauri v2, React, TypeScript, Vite, Tailwind CSS v4.
 
 ## Requirements
 
-- Node.js 22.12 or later
+- Node.js 22.13 or later
 - Rust 1.85 or later (install with `rustup`)
 - The Tauri system packages for your computer: <https://tauri.app/start/prerequisites/>
 
@@ -46,6 +46,7 @@ sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
 | --------------------- | ------------------------------------- |
 | `npm ci`              | Installs the dependencies.            |
 | `npm run tauri dev`   | Starts the desktop app for tests.     |
+| `npm test`            | Runs the user interface tests.        |
 | `npm run build`       | Checks the types and builds the UI.   |
 | `npm run tauri build` | Makes a release build of the app.     |
 
@@ -123,6 +124,8 @@ cargo test -p mashi
 | ------------------------- | --------------------------------- |
 | `src/`                    | React user interface              |
 | `src/components/`         | Shared UI components              |
+| `src/db/`                 | Database functions for notes      |
+| `src-tauri/migrations/`   | Database schema changes           |
 | `src/styles/tokens.css`   | Colors, fonts, type and radius    |
 | `src-tauri/`              | Rust core and Tauri configuration |
 | `src-tauri/gen/android/`  | Android project                   |
