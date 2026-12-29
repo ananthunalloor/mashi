@@ -28,7 +28,6 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-5  | Basic UI components, icons and theme setting                                        | Open   |
 | T-6  | Home screen: note list, new note, delete                                            | Open   |
 | T-7  | Home screen: search                                                                 | Open   |
 | T-8  | Editor: TipTap with Markdown, title, automatic save                                 | Open   |
@@ -64,6 +63,7 @@ Do the tasks in this order.
 | 2026-12-29 | T-3 | The build with both AI engines works on Android. |
 | 2026-12-29 | F-4 | Linux and Windows packages include the speech library (tested on Linux only). |
 | 2026-12-29 | -   | Added setup and build scripts for Linux, WSL, Android and Windows. |
+| 2026-12-29 | T-5 | Button, icon button and card. Lucide icons. Theme button (system, light, dark). |
 
 ## Decisions
 

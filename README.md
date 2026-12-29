@@ -143,6 +143,7 @@ cargo test -p mashi
 | ------------------------- | --------------------------------- |
 | `src/`                    | React user interface              |
 | `src/components/`         | Shared UI components              |
+| `src/theme/`              | Light, dark and system theme      |
 | `src/db/`                 | Database functions for notes      |
 | `src-tauri/migrations/`   | Database schema changes           |
 | `src/styles/tokens.css`   | Colors, fonts, type and radius    |
