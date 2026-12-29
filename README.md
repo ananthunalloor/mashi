@@ -145,6 +145,7 @@ cargo test -p mashi
 | `src/components/`         | Shared UI components              |
 | `src/theme/`              | Light, dark and system theme      |
 | `src/db/`                 | Database functions for notes      |
+| `src/notes/`              | Home screen and note cards        |
 | `src-tauri/migrations/`   | Database schema changes           |
 | `src/styles/tokens.css`   | Colors, fonts, type and radius    |
 | `src-tauri/`              | Rust core and Tauri configuration |

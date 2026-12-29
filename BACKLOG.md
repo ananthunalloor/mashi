@@ -21,6 +21,8 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 | F-3 | Replace the default Tauri app icon (part of T-25).                        | Open   |
 | F-5  | Desktop builds use the processor functions of the build computer. Set a portable target before release. | Open |
 | F-6  | Test the Windows setup and build scripts on a Windows computer.           | Open   |
+| F-7  | Note cards: swipe left to delete, swipe right to share (with T-10).        | Open   |
+| F-8  | Note cards: show "Voice Note" and "AI Fixed" badges (with T-17).           | Open   |
 
 ### Tasks
 
@@ -28,7 +30,6 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-6  | Home screen: note list, new note, delete                                            | Open   |
 | T-7  | Home screen: search                                                                 | Open   |
 | T-8  | Editor: TipTap with Markdown, title, automatic save                                 | Open   |
 | T-9  | Editor toolbar: bold, bullet list, checklist                                        | Open   |
@@ -64,6 +65,7 @@ Do the tasks in this order.
 | 2026-12-29 | F-4 | Linux and Windows packages include the speech library (tested on Linux only). |
 | 2026-12-29 | -   | Added setup and build scripts for Linux, WSL, Android and Windows. |
 | 2026-12-29 | T-5 | Button, icon button and card. Lucide icons. Theme button (system, light, dark). |
+| 2026-12-29 | T-6 | Home screen with note list, new note and delete. Removed the temporary engine status view. |
 
 ## Decisions
 
