@@ -7,12 +7,21 @@ import { IconButton } from "../components/ui/IconButton";
 import type { Note } from "../db/notes";
 import { formatEdited, plainPreview } from "./format";
 
-export function NoteCard({ note, onDelete }: { note: Note; onDelete: () => void }) {
+type Props = { note: Note; onOpen: () => void; onDelete: () => void };
+
+export function NoteCard({ note, onOpen, onDelete }: Props) {
   const [confirming, setConfirming] = useState(false);
   const preview = plainPreview(note.markdown);
 
   return (
-    <Card>
+    <Card className="relative">
+      {/* Covers the card, so that a tap anywhere opens the note. */}
+      <button
+        type="button"
+        aria-label={`Open ${note.title}`}
+        className="absolute inset-0 rounded-lg"
+        onClick={onOpen}
+      />
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="truncate text-title-md">{note.title || "Untitled Note"}</h2>
@@ -26,13 +35,13 @@ export function NoteCard({ note, onDelete }: { note: Note; onDelete: () => void 
         <IconButton
           icon={Trash2}
           label="Delete note"
-          className="-mt-2 -mr-2 shrink-0"
+          className="relative -mt-2 -mr-2 shrink-0"
           onClick={() => setConfirming(true)}
         />
       </div>
 
       {confirming && (
-        <div role="alertdialog" aria-label="Delete this note?" className="mt-3 flex items-center justify-end gap-2">
+        <div role="alertdialog" aria-label="Delete this note?" className="relative mt-3 flex items-center justify-end gap-2">
           <p className="mr-auto text-label-lg">Delete this note?</p>
           <Button variant="secondary" onClick={() => setConfirming(false)}>
             Cancel

@@ -24,6 +24,8 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 | F-7  | Note cards: swipe left to delete, swipe right to share (with T-10).        | Open   |
 | F-8  | Note cards: show "Voice Note" and "AI Fixed" badges (with T-17).           | Open   |
 | F-9  | Search: highlight the found words and use SQLite FTS5 (product backlog P1). | Open |
+| F-10 | Editor: a typed line that starts with `# ` or `1. ` (for example, pasted text) opens as a heading or list. | Open |
+| F-11 | Editor: test on Android that the keyboard does not cover the cursor.       | Open   |
 
 ### Tasks
 
@@ -31,7 +33,6 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-8  | Editor: TipTap with Markdown, title, automatic save                                 | Open   |
 | T-9  | Editor toolbar: bold, bullet list, checklist                                        | Open   |
 | T-10 | Share as plain text                                                                 | Open   |
 | T-11 | Export and share as `.md` or `.txt` file (Android `FileProvider`)                   | Open   |
@@ -67,6 +68,7 @@ Do the tasks in this order.
 | 2026-12-29 | T-5 | Button, icon button and card. Lucide icons. Theme button (system, light, dark). |
 | 2026-12-29 | T-6 | Home screen with note list, new note and delete. Removed the temporary engine status view. |
 | 2026-12-29 | T-7 | Search in note titles and text on the home screen. |
+| 2026-12-29 | T-8 | TipTap Markdown editor with title, word count and autosave. The Android back button closes a note. |
 
 ## Decisions
 

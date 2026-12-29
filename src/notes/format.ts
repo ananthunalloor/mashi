@@ -6,8 +6,9 @@ export function plainPreview(markdown: string, maxLength = 160): string {
     .replace(/^\s*([-*+]|\d+\.)\s+(\[[ xX]\]\s+)?/gm, "")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/(\*\*|__|~~|`)/g, "")
-    .replace(/(?<!\w)[*_](?=\S)|(?<=\S)[*_](?!\w)/g, "")
+    .replace(/(?<![\w\\])[*_](?=\S)|(?<=[^\s\\])[*_](?!\w)/g, "")
     .replace(/\s+/g, " ")
+    .replace(/\\([\\`*_[\]{}()#+.!>~|-])/g, "$1") // Markdown escapes
     .trim()
     .slice(0, maxLength);
 }

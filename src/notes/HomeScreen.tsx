@@ -1,5 +1,4 @@
 import { PenLine } from "lucide-react";
-import { useState } from "react";
 
 import { AppShell } from "../components/AppShell";
 import { Card } from "../components/ui/Card";
@@ -8,14 +7,21 @@ import { NoteCard } from "./NoteCard";
 import { SearchBar } from "./SearchBar";
 import { useNotes } from "./useNotes";
 
-export function HomeScreen() {
-  const [query, setQuery] = useState("");
+type Props = {
+  query: string;
+  onQueryChange: (query: string) => void;
+  onOpen: (noteId: string) => void;
+};
+
+export function HomeScreen({ query, onQueryChange, onOpen }: Props) {
   const { notes, error, create, remove } = useNotes(query);
   const searching = query.trim() !== "";
 
-  function createAndShow() {
-    setQuery(""); // an empty note does not match a search
-    void create();
+  async function createAndOpen() {
+    const note = await create();
+    if (!note) return;
+    onQueryChange(""); // an empty note does not match a search
+    onOpen(note.id);
   }
 
   return (
@@ -26,7 +32,7 @@ export function HomeScreen() {
         </p>
       )}
 
-      <SearchBar value={query} onChange={setQuery} />
+      <SearchBar value={query} onChange={onQueryChange} />
 
       {notes?.length === 0 && searching && (
         <p role="status" className="text-body-md text-on-surface-variant">
@@ -47,7 +53,7 @@ export function HomeScreen() {
       <ul className="space-y-3 pb-20">
         {notes?.map((note) => (
           <li key={note.id}>
-            <NoteCard note={note} onDelete={() => remove(note.id)} />
+            <NoteCard note={note} onOpen={() => onOpen(note.id)} onDelete={() => remove(note.id)} />
           </li>
         ))}
       </ul>
@@ -55,7 +61,7 @@ export function HomeScreen() {
       <button
         type="button"
         aria-label="New text note"
-        onClick={createAndShow}
+        onClick={createAndOpen}
         className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] inline-flex size-14 items-center justify-center rounded-full bg-primary-container text-on-primary-container shadow-lg active:opacity-80"
       >
         <PenLine aria-hidden className="size-6" />

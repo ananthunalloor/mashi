@@ -12,6 +12,10 @@ describe("plainPreview", () => {
     expect(plainPreview("file_name is 2*3")).toBe("file_name is 2*3");
   });
 
+  it("removes escape characters", () => {
+    expect(plainPreview("2\\*3 and \\[x\\]")).toBe("2*3 and [x]");
+  });
+
   it("limits the length", () => {
     expect(plainPreview("a".repeat(500), 10)).toHaveLength(10);
   });
