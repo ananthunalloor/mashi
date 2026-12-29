@@ -9,6 +9,7 @@ import { formatEdited } from "../notes/format";
 import { createAutosave, savesDone, type SaveStatus } from "./autosave";
 import { extensions } from "./extensions";
 import { cleanMarkdown } from "./markdown";
+import { Toolbar } from "./Toolbar";
 
 const DEFAULT_TITLE = "Untitled Note";
 
@@ -75,7 +76,12 @@ function NoteEditor({ note, onBack }: { note: Note; onBack: () => void }) {
     extensions,
     content: note.markdown,
     contentType: "markdown",
-    editorProps: { attributes: { class: "note-body", "aria-label": "Note text" } },
+    editorProps: {
+      attributes: { class: "note-body", "aria-label": "Note text" },
+      // Keep the cursor above the toolbar while the page scrolls.
+      scrollThreshold: { top: 0, right: 0, bottom: 96, left: 0 },
+      scrollMargin: { top: 0, right: 0, bottom: 96, left: 0 },
+    },
     onCreate: ({ editor }) => setWords(countWords(editor.getText())),
     onUpdate: ({ editor }) => {
       setWords(countWords(editor.getText()));
@@ -96,7 +102,7 @@ function NoteEditor({ note, onBack }: { note: Note; onBack: () => void }) {
   }, [saver]);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[68ch] flex-col px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+    <div className="mx-auto flex min-h-dvh max-w-[68ch] flex-col px-4 pt-[env(safe-area-inset-top)]">
       <header className="flex items-center justify-between py-2">
         <IconButton
           icon={ArrowLeft}
@@ -134,8 +140,9 @@ function NoteEditor({ note, onBack }: { note: Note; onBack: () => void }) {
 
       <EditorContent
         editor={editor}
-        className="mb-4 flex flex-1 flex-col rounded-lg border border-outline-variant bg-card p-4"
+        className="flex flex-1 flex-col rounded-lg border border-outline-variant bg-card p-4"
       />
+      {editor && <Toolbar editor={editor} />}
     </div>
   );
 }
