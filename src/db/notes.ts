@@ -61,6 +61,24 @@ export function listNotes(db: SqlDatabase): Promise<Note[]> {
   return db.select<Note[]>(`SELECT ${NOTE_COLUMNS} FROM notes ORDER BY updated_at DESC`);
 }
 
+/**
+ * Notes that contain every word in the title or the text. Newest change first.
+ * LIKE ignores the letter case of English letters only.
+ */
+export function searchNotes(db: SqlDatabase, query: string): Promise<Note[]> {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return listNotes(db);
+
+  const conditions = words.map(
+    (_, i) => `(title LIKE $${i + 1} ESCAPE '\\' OR current_markdown LIKE $${i + 1} ESCAPE '\\')`,
+  );
+  return db.select<Note[]>(
+    `SELECT ${NOTE_COLUMNS} FROM notes WHERE ${conditions.join(" AND ")} ORDER BY updated_at DESC`,
+    // A typed % or _ is normal text, not a wildcard.
+    words.map((word) => `%${word.replace(/[\\%_]/g, "\\$&")}%`),
+  );
+}
+
 export async function updateNote(
   db: SqlDatabase,
   id: string,

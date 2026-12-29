@@ -49,6 +49,27 @@ describe("notes", () => {
     expect(list[0]).toMatchObject({ markdown: "# New", createdAt: 1000, updatedAt: 3000 });
   });
 
+  it("finds every word in the title or the text", async () => {
+    await notes.createNote(db, { title: "Shopping", markdown: "Buy milk" });
+    await notes.createNote(db, { title: "Work", markdown: "Send the report" });
+
+    const titles = async (query: string) =>
+      (await notes.searchNotes(db, query)).map((n) => n.title);
+    expect(await titles("MILK shop")).toEqual(["Shopping"]);
+    expect(await titles("milk report")).toEqual([]);
+    expect(await titles("   ")).toHaveLength(2);
+  });
+
+  it("treats wildcard characters as normal text", async () => {
+    await notes.createNote(db, { title: "100% done" });
+    await notes.createNote(db, { title: "1000 done", markdown: "a\\b snake_case" });
+
+    const count = async (query: string) => (await notes.searchNotes(db, query)).length;
+    expect(await count("100%")).toBe(1);
+    expect(await count("_")).toBe(1);
+    expect(await count("\\")).toBe(1);
+  });
+
   it("deletes the revisions with the note", async () => {
     const note = await notes.createNote(db);
     await notes.addRevision(db, {

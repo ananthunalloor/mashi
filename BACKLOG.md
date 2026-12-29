@@ -23,6 +23,7 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 | F-6  | Test the Windows setup and build scripts on a Windows computer.           | Open   |
 | F-7  | Note cards: swipe left to delete, swipe right to share (with T-10).        | Open   |
 | F-8  | Note cards: show "Voice Note" and "AI Fixed" badges (with T-17).           | Open   |
+| F-9  | Search: highlight the found words and use SQLite FTS5 (product backlog P1). | Open |
 
 ### Tasks
 
@@ -30,7 +31,6 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-7  | Home screen: search                                                                 | Open   |
 | T-8  | Editor: TipTap with Markdown, title, automatic save                                 | Open   |
 | T-9  | Editor toolbar: bold, bullet list, checklist                                        | Open   |
 | T-10 | Share as plain text                                                                 | Open   |
@@ -66,6 +66,7 @@ Do the tasks in this order.
 | 2026-12-29 | -   | Added setup and build scripts for Linux, WSL, Android and Windows. |
 | 2026-12-29 | T-5 | Button, icon button and card. Lucide icons. Theme button (system, light, dark). |
 | 2026-12-29 | T-6 | Home screen with note list, new note and delete. Removed the temporary engine status view. |
+| 2026-12-29 | T-7 | Search in note titles and text on the home screen. |
 
 ## Decisions
 
