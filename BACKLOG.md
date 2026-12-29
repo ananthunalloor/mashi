@@ -19,7 +19,8 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 | --- | ------------------------------------------------------------------------- | ------ |
 | F-2 | Add the v3 design system and the HTML screen designs to `docs/`.          | Open   |
 | F-3 | Replace the default Tauri app icon (part of T-25).                        | Open   |
-| F-4  | Desktop release packages do not include the speech library (Windows and Linux phase).     | Open   |
+| F-5  | Desktop builds use the processor functions of the build computer. Set a portable target before release. | Open |
+| F-6  | Test the Windows setup and build scripts on a Windows computer.           | Open   |
 
 ### Tasks
 
@@ -27,8 +28,6 @@ Do the tasks in this order.
 
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| T-2  | Android target: project files are added. To do: build the debug APK and run it on a device | In progress |
-| T-3  | Test build of `whisper-rs` and `llama-cpp-2`: passed on Linux. To do: build and run on Android | In progress |
 | T-5  | Basic UI components, icons and theme setting                                        | Open   |
 | T-6  | Home screen: note list, new note, delete                                            | Open   |
 | T-7  | Home screen: search                                                                 | Open   |
@@ -61,6 +60,10 @@ Do the tasks in this order.
 | 2026-12-28 | T-2 | Added the Android project and the Android steps in the README (APK not yet built). |
 | 2026-12-28 | T-3 | Added both AI engines and a temporary status view. Linux test passed. |
 | 2026-12-28 | T-4 | SQLite database `mashi.db`, first migration, note and revision functions with tests. |
+| 2026-12-29 | T-2 | Debug APK built in WSL, installed and tested on an Android phone. |
+| 2026-12-29 | T-3 | The build with both AI engines works on Android. |
+| 2026-12-29 | F-4 | Linux and Windows packages include the speech library (tested on Linux only). |
+| 2026-12-29 | -   | Added setup and build scripts for Linux, WSL, Android and Windows. |
 
 ## Decisions
 
@@ -72,5 +75,4 @@ Do the tasks in this order.
 
 ## Risks
 
-- `whisper-rs` and `llama-cpp-2` contain different versions of `ggml` (confirmed: the link fails). The separate speech library solves this on Linux. It is not tested on Android.
-- The grammar library uses Android API 28 by default. The build is set to API 24. If the Android link fails, increase `minSdk` to 28 (Android 9).
+- `whisper-rs` and `llama-cpp-2` contain different versions of `ggml` (confirmed: the link fails). The separate speech library solves this on Linux and Android. It is not tested on Windows.

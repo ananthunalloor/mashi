@@ -39,20 +39,27 @@ fn grammar_engine() -> Result<String, String> {
         .map_err(Clone::clone)
 }
 
-/// Android finds the library by name. On a desktop it is next to the program.
+/// Android finds the library by name. On a desktop, look in these folders.
 fn speech_library_path() -> PathBuf {
     let name = PathBuf::from(library_filename("mashi_stt"));
     if cfg!(target_os = "android") {
         return name;
     }
     let exe = std::env::current_exe().unwrap_or_default();
-    // Test programs are one folder below the library (target/<profile>/deps).
-    exe.ancestors()
-        .skip(1)
-        .take(2)
-        .map(|dir| dir.join(&name))
-        .find(|path| path.exists())
-        .unwrap_or(name)
+    let Some(exe_dir) = exe.parent() else {
+        return name;
+    };
+    [
+        // Development build and Windows installer: next to the program.
+        exe_dir.join(&name),
+        // Test programs are one folder below the library (target/<profile>/deps).
+        exe_dir.join("..").join(&name),
+        // Linux packages: /usr/bin/mashi and /usr/lib/Mashi/.
+        exe_dir.join("../lib/Mashi").join(&name),
+    ]
+    .into_iter()
+    .find(|path| path.exists())
+    .unwrap_or(name)
 }
 
 fn speech_library() -> Result<&'static Library, String> {

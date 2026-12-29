@@ -1,0 +1,5 @@
+{
+  "bundle": {
+    "resources": { "target/release/mashi_stt.dll": "mashi_stt.dll" }
+  }
+}

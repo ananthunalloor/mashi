@@ -40,6 +40,25 @@ sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
   appmenu-gtk-module libappindicator-gtk3 librsvg cmake clang
 ```
 
+## Setup and build scripts
+
+| System          | Setup (one time)                    | Build                              | Result          |
+| --------------- | ----------------------------------- | ---------------------------------- | --------------- |
+| Linux desktop   | `./scripts/setup-linux.sh`          | `./scripts/build-linux.sh`         | `.deb` package  |
+| Android (Linux, WSL) | `./scripts/setup-linux.sh --android` | `./scripts/build-linux.sh android` | Debug APK   |
+| Windows desktop | `scripts\setup-windows.ps1`        | `scripts\build-windows.ps1`        | `.exe` installer |
+
+Run a PowerShell script with this command:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+```
+
+- For a different Linux package, run `./scripts/build-linux.sh desktop --bundles rpm`.
+- Use the scripts for desktop packages. A plain `npm run tauri build` does not put the speech library in the package.
+- A desktop build uses the processor functions of the computer that builds it. It can fail to run on an older computer.
+- Linux needs Node.js 22.13 or later before the setup.
+
 ## Commands
 
 | Command               | Result                                |

@@ -1,0 +1,5 @@
+{
+  "bundle": {
+    "resources": { "target/release/libmashi_stt.so": "libmashi_stt.so" }
+  }
+}
