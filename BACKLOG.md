@@ -19,6 +19,7 @@ For feature ideas and their priority, see [the product backlog](docs/mashi_produ
 | --- | ------------------------------------------------------------------------- | ------ |
 | F-2 | Add the v3 design system and the HTML screen designs to `docs/`.          | Open   |
 | F-3 | Replace the default Tauri app icon (part of T-25).                        | Open   |
+| F-4  | Desktop release packages do not include the speech library (Windows and Linux phase).     | Open   |
 
 ### Tasks
 
@@ -27,7 +28,7 @@ Do the tasks in this order.
 | ID   | Task                                                                                | Status |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
 | T-2  | Android target: project files are added. To do: build the debug APK and run it on a device | In progress |
-| T-3  | Test build: link `whisper-rs` and `llama-cpp-2` in one Android binary (see Risks)   | Open   |
+| T-3  | Test build of `whisper-rs` and `llama-cpp-2`: passed on Linux. To do: build and run on Android | In progress |
 | T-4  | SQLite database and migrations (`notes`, `note_revisions`)                          | Open   |
 | T-5  | Basic UI components, icons and theme setting                                        | Open   |
 | T-6  | Home screen: note list, new note, delete                                            | Open   |
@@ -59,6 +60,7 @@ Do the tasks in this order.
 | 2026-12-28 | -   | Added this backlog file. |
 | 2026-12-28 | F-1 | README: added the Linux system packages. |
 | 2026-12-28 | T-2 | Added the Android project and the Android steps in the README (APK not yet built). |
+| 2026-12-28 | T-3 | Added both AI engines and a temporary status view. Linux test passed. |
 
 ## Decisions
 
@@ -66,7 +68,9 @@ Do the tasks in this order.
 | ---------- | -------- |
 | 2026-12-28 | The UI framework is React. |
 | 2026-12-28 | Colors and fonts come from the v3 design system (burnt orange and emerald). |
+| 2026-12-28 | The speech engine is a separate library (`mashi-stt`). The grammar engine is linked into the app. |
 
 ## Risks
 
-- `whisper-rs` and `llama-cpp-2` each include a copy of `ggml`. A build with the two can fail with duplicate symbols. T-3 tests this.
+- `whisper-rs` and `llama-cpp-2` contain different versions of `ggml` (confirmed: the link fails). The separate speech library solves this on Linux. It is not tested on Android.
+- The grammar library uses Android API 28 by default. The build is set to API 24. If the Android link fails, increase `minSdk` to 28 (Android 9).

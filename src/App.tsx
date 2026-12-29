@@ -1,4 +1,5 @@
 import { AppShell } from "./components/AppShell";
+import { EngineStatus } from "./components/EngineStatus";
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
           Your voice and notes never leave your device.
         </p>
       </section>
+      <EngineStatus />
     </AppShell>
   );
 }

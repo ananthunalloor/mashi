@@ -20,7 +20,8 @@ Ubuntu or Debian:
 ```bash
 sudo apt update
 sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
-  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+  cmake clang libclang-dev
 ```
 
 Fedora:
@@ -28,6 +29,7 @@ Fedora:
 ```bash
 sudo dnf install webkit2gtk4.1-devel openssl-devel curl wget file \
   libappindicator-gtk3-devel librsvg2-devel libxdo-devel
+sudo dnf install cmake clang clang-devel
 sudo dnf group install "c-development"
 ```
 
@@ -35,7 +37,7 @@ Arch or Manjaro:
 
 ```bash
 sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl \
-  appmenu-gtk-module libappindicator-gtk3 librsvg
+  appmenu-gtk-module libappindicator-gtk3 librsvg cmake clang
 ```
 
 ## Commands
@@ -62,12 +64,21 @@ The Android project is in `src-tauri/gen/android`. Do not run `tauri android ini
    export JAVA_HOME=/opt/android-studio/jbr
    export ANDROID_HOME="$HOME/Android/Sdk"
    export NDK_HOME="$ANDROID_HOME/ndk/$(ls -1 "$ANDROID_HOME/ndk" | sort -V | tail -1)"
+   export ANDROID_NDK="$NDK_HOME"
+   export ANDROID_NDK_HOME="$NDK_HOME"
    ```
 
 4. Add the Rust targets:
 
    ```bash
    rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+   ```
+
+5. Install the tool that builds the speech library. Your computer also needs
+   CMake and Clang (see the Linux system packages).
+
+   ```bash
+   cargo install cargo-ndk --locked
    ```
 
 ### Run
@@ -85,6 +96,27 @@ To make a debug APK for a 64-bit ARM phone:
 npm run tauri android build -- --debug --apk --target aarch64
 ```
 
+The first build compiles the two AI libraries and can take many minutes.
+If the Tauri tool stops while it waits for the dev server, run the command again.
+
+## AI engines
+
+| Engine  | Library                  | Location                      |
+| ------- | ------------------------ | ----------------------------- |
+| Grammar | llama.cpp (`llama-cpp-2`) | Linked into the app           |
+| Speech  | whisper.cpp (`whisper-rs`) | Separate library, `mashi-stt` |
+
+The two libraries contain different versions of `ggml`, so one binary cannot
+link both. `scripts/build-stt.mjs` builds `mashi-stt` before each Tauri build.
+
+To test on your computer:
+
+```bash
+cd src-tauri
+cargo build -p mashi-stt
+cargo test -p mashi
+```
+
 ## Folders
 
 | Folder                    | Contents                          |
@@ -94,6 +126,8 @@ npm run tauri android build -- --debug --apk --target aarch64
 | `src/styles/tokens.css`   | Colors, fonts, type and radius    |
 | `src-tauri/`              | Rust core and Tauri configuration |
 | `src-tauri/gen/android/`  | Android project                   |
+| `src-tauri/stt/`          | Speech library (whisper.cpp)      |
+| `scripts/`                | Build scripts                     |
 | `docs/`                   | Specifications and product backlog |
 
 See [BACKLOG.md](BACKLOG.md) for the changes needed and made.

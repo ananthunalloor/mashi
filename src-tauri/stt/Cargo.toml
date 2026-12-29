@@ -1,0 +1,14 @@
+[package]
+name = "mashi-stt"
+version = "0.1.0"
+edition = "2024"
+description = "Speech-to-text library for Mashi"
+
+# A separate shared library. whisper.cpp and llama.cpp each contain their own
+# version of ggml, so they cannot be linked into one binary. Only the functions
+# marked #[unsafe(no_mangle)] are visible outside this library.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+whisper-rs = "0.16"

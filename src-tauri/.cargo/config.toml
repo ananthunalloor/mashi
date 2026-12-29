@@ -1,0 +1,3 @@
+[env]
+# llama.cpp uses Android API 28 by default. Use the app's minSdk instead.
+ANDROID_PLATFORM = "android-24"
